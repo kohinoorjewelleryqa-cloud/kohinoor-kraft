@@ -57,6 +57,8 @@ export default async function DesignPage({ params, searchParams }: { params: Pro
       priceValidUntil: new Date(Date.now() + 2 * 864e5).toISOString().slice(0, 10),
       availability: "https://schema.org/PreOrder", itemCondition: "https://schema.org/NewCondition",
       seller: { "@id": `${SITE}/#store` },
+      // Custom pieces can't be returned (Terms, section 6).
+      hasMerchantReturnPolicy: { "@type": "MerchantReturnPolicy", applicableCountry: "QA", returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted" },
     },
   };
   const crumbs = breadcrumbLd([
