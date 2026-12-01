@@ -6,10 +6,11 @@ import { getCatalog } from "@/lib/catalog";
 import { RATE_KEYS } from "@/lib/gold";
 import type { Lang } from "@/lib/i18n";
 import { t } from "@/lib/i18n";
+import { SEO, pageMeta } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
   const { lang } = await params;
-  return { title: t(lang).rate.title, alternates: { languages: { en: "/en/gold-rate", ar: "/ar/gold-rate" } } };
+  return pageMeta(lang, "/gold-rate", SEO["gold-rate"][lang]);
 }
 
 export default async function GoldRate({ params }: { params: Promise<{ lang: Lang }> }) {

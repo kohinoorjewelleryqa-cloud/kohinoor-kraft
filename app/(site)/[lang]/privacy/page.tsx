@@ -4,10 +4,11 @@ import { COMPANY, LEGAL_UPDATED } from "@/lib/company";
 import { privacy } from "@/lib/content";
 import type { Lang } from "@/lib/i18n";
 import { t } from "@/lib/i18n";
+import { SEO, pageMeta } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
   const { lang } = await params;
-  return { title: t(lang).nav.privacy };
+  return pageMeta(lang, "/privacy", SEO["privacy"][lang]);
 }
 export default async function Privacy({ params }: { params: Promise<{ lang: Lang }> }) {
   const { lang } = await params;

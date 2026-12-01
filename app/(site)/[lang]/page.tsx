@@ -14,8 +14,15 @@ import { getCatalog } from "@/lib/catalog";
 import { artSvg, parseArt } from "@/lib/art";
 import { KARATS, RATE_KEYS, buyRates, qar } from "@/lib/gold";
 import { ABOUT, FAQ } from "@/lib/content";
+import type { Metadata } from "next";
 import type { Lang } from "@/lib/i18n";
+import { SEO, pageMeta } from "@/lib/seo";
 import { href, pick, t } from "@/lib/i18n";
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
+  const { lang } = await params;
+  return pageMeta(lang, "", SEO.home[lang], { absoluteTitle: true });
+}
 
 export default async function Home({ params }: { params: Promise<{ lang: Lang }> }) {
   const { lang } = await params;

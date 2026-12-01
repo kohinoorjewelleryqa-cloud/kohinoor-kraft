@@ -10,10 +10,26 @@ import Gem from "@/components/Gem";
 import { mainCats, mainOf, slugsUnder, subCats } from "@/lib/cats";
 import type { Lang } from "@/lib/i18n";
 import { href, pick, t } from "@/lib/i18n";
+import { SEO, pageMeta } from "@/lib/seo";
 
-export async function generateMetadata({ params }: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: { params: Promise<{ lang: Lang }>; searchParams: Promise<{ cat?: string; budget?: string; stone?: string }> }): Promise<Metadata> {
   const { lang } = await params;
-  return { title: t(lang).nav.designs, alternates: { languages: { en: "/en/designs", ar: "/ar/designs" } } };
+  const { cat, budget, stone } = await searchParams;
+  const { categories } = await getCatalog();
+  const current = categories.find((c) => c.slug === cat);
+  const narrowed = !!(budget || stone);
+  if (!current) return pageMeta(lang, "/designs", SEO.designs[lang], { noindex: narrowed });
+  const main = mainOf(categories, current.slug)!;
+  const hasSubs = subCats(categories, main.slug).length > 0;
+  const name = (c: typeof current) => pick(c, "name", lang);
+  let title: string;
+  if (main.slug !== current.slug) title = lang === "ar" ? `${name(current)} ذهب ${name(main)}` : `Gold ${name(current)} for ${name(main)}`;
+  else if (hasSubs) title = lang === "ar" ? `مجوهرات ذهبية ${name(main)}` : `Gold Jewellery for ${name(main)}`;
+  else title = lang === "ar" ? `${name(main)}: مجوهرات ذهبية حسب الطلب` : `${name(main)}: Custom Gold Jewellery`;
+  const description = lang === "ar"
+    ? `${title} تُصنع حسب الطلب في الدوحة من الذهب عيار ٢٢ أو ٢١ أو ١٨، بسعر محسوب على سعر الذهب اليوم. كوهينور كرافت للمجوهرات، سوق الذهب.`
+    : `${title}, custom made in Doha in 22K, 21K or 18K gold and priced on today's gold rate. Kohinoor Kraft Jewellery, Gold Souq, Qatar.`;
+  return pageMeta(lang, "/designs", { title, description }, { query: `cat=${current.slug}`, noindex: narrowed });
 }
 
 export default async function Designs({ params, searchParams }: { params: Promise<{ lang: Lang }>; searchParams: Promise<{ cat?: string; budget?: string; stone?: string }> }) {

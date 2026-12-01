@@ -6,11 +6,11 @@ import { RATE_KEYS, buyRates } from "@/lib/gold";
 import type { Lang } from "@/lib/i18n";
 import { t } from "@/lib/i18n";
 import { PHOTOS } from "@/lib/photos";
+import { SEO, pageMeta } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
   const { lang } = await params;
-  const d = t(lang);
-  return { title: d.nav.used, description: d.used.text, alternates: { languages: { en: "/en/used-gold", ar: "/ar/used-gold" } } };
+  return pageMeta(lang, "/used-gold", SEO["used-gold"][lang]);
 }
 
 export default async function UsedGold({ params }: { params: Promise<{ lang: Lang }> }) {

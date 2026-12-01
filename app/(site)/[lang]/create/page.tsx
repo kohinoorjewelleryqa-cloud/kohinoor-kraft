@@ -5,10 +5,11 @@ import { PHOTOS } from "@/lib/photos";
 import { getCatalog } from "@/lib/catalog";
 import type { Lang } from "@/lib/i18n";
 import { t } from "@/lib/i18n";
+import { SEO, pageMeta } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
   const { lang } = await params;
-  return { title: t(lang).create.title, description: t(lang).create.text, alternates: { languages: { en: "/en/create", ar: "/ar/create" } } };
+  return pageMeta(lang, "/create", SEO["create"][lang]);
 }
 
 export default async function Create({ params }: { params: Promise<{ lang: Lang }> }) {

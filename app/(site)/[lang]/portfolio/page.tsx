@@ -5,10 +5,11 @@ import { PageHero } from "@/components/Pic";
 import { PHOTOS } from "@/lib/photos";
 import type { Lang } from "@/lib/i18n";
 import { href, pick, t } from "@/lib/i18n";
+import { SEO, pageMeta } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
   const { lang } = await params;
-  return { title: t(lang).portfolio.title, alternates: { languages: { en: "/en/portfolio", ar: "/ar/portfolio" } } };
+  return pageMeta(lang, "/portfolio", SEO["portfolio"][lang]);
 }
 
 export default async function Portfolio({ params }: { params: Promise<{ lang: Lang }> }) {

@@ -5,10 +5,11 @@ import { COMPANY, LEGAL_UPDATED } from "@/lib/company";
 import { terms } from "@/lib/content";
 import type { Lang } from "@/lib/i18n";
 import { t } from "@/lib/i18n";
+import { SEO, pageMeta } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
   const { lang } = await params;
-  return { title: t(lang).nav.terms };
+  return pageMeta(lang, "/terms", SEO["terms"][lang]);
 }
 export default async function Terms({ params }: { params: Promise<{ lang: Lang }> }) {
   const { lang } = await params;

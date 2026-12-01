@@ -9,8 +9,8 @@ import { Suspense } from "react";
 import { getCatalog } from "@/lib/catalog";
 import { LANGS, dirOf, isLang, t } from "@/lib/i18n";
 import { FONTS_URL } from "@/lib/fonts";
+import { SEO, SITE, ld, storeLd, websiteLd } from "@/lib/seo";
 
-const site = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
 export const revalidate = 600;
 
@@ -21,11 +21,20 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   if (!isLang(lang)) return {};
   const d = t(lang);
   return {
-    metadataBase: new URL(site),
-    title: { default: `${d.brand} | ${d.tagline}`, template: `%s | ${d.brand}` },
-    description: d.hero.text,
+    metadataBase: new URL(SITE),
+    title: { default: SEO.home[lang].title, template: `%s | ${d.brand}` },
+    description: SEO.home[lang].description,
+    applicationName: d.brand,
+    keywords: lang === "ar"
+      ? ["مجوهرات ذهب حسب الطلب الدوحة", "قلادة اسم ذهب قطر", "خواتم ذهب قطر", "أطقم عرائس ذهب الدوحة", "سعر الذهب اليوم قطر", "بيع الذهب المستعمل الدوحة", "سوق الذهب الدوحة", "كوهينور كرافت"]
+      : ["custom gold jewellery Doha", "gold name necklace Qatar", "custom gold rings Qatar", "bridal gold sets Doha", "gold rate today Qatar", "sell old gold Doha", "Gold Souq Doha jeweller", "Kohinoor Kraft"],
+    category: "shopping",
     openGraph: { siteName: d.brand, type: "website", locale: lang === "ar" ? "ar_QA" : "en_QA" },
-    alternates: { languages: { en: "/en", ar: "/ar" } },
+    twitter: { card: "summary_large_image" },
+    robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+    // Optional: the code from Google Search Console's "HTML tag" method, set in Vercel as GOOGLE_SITE_VERIFICATION.
+    verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
+    formatDetection: { telephone: false },
   };
 }
 // No pinch or double-tap zoom on phones (the layout is built to fit every screen).
@@ -44,6 +53,7 @@ export default async function SiteLayout({ children, params }: { children: React
         <link rel="stylesheet" href={FONTS_URL} />
       </head>
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={ld([storeLd(settings, lang), websiteLd(lang)])} />
         <NavProgress />
         <Suspense fallback={null}><Motion /></Suspense>
         {demo && <div className="demo-bar">Demo mode: sample designs. Connect Supabase to use real data.</div>}

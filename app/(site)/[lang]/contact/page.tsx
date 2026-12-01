@@ -4,10 +4,11 @@ import { PageHero } from "@/components/Pic";
 import { PHOTOS } from "@/lib/photos";
 import type { Lang } from "@/lib/i18n";
 import { t } from "@/lib/i18n";
+import { SEO, pageMeta } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
   const { lang } = await params;
-  return { title: t(lang).nav.contact };
+  return pageMeta(lang, "/contact", SEO["contact"][lang]);
 }
 export default async function Contact({ params }: { params: Promise<{ lang: Lang }> }) {
   const { lang } = await params;
